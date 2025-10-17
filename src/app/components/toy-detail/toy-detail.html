@@ -1,0 +1,17 @@
+<header>🧸 Prodavnica igračaka</header>
+<div class="pozadina">
+    <mat-card *ngIf="toy" class="toy-detail-card">
+    <img mat-card-image [src]="getImageUrl(toy.imageUrl)" alt="{{ toy.name }}" />
+    <mat-card-title>{{ toy.name }}</mat-card-title>
+
+    <mat-card-content>
+        <p>{{ toy.description }}</p>
+        <p><b>Cena:</b> {{ toy.price }} RSD</p>
+        <p><b>Tip:</b> {{ typeof toy.type === 'string' ? toy.type : toy.type.name }}</p>
+        <p><b>Starosna grupa:</b> {{ typeof toy.ageGroup === 'string' ? toy.ageGroup : toy.ageGroup.name }}</p>
+        <p><b>Ciljna grupa:</b> {{ toy.targetGroup }}</p>
+    </mat-card-content>
+
+    <button mat-raised-button color="accent" routerLink="">Nazad</button>
+    </mat-card>
+</div>

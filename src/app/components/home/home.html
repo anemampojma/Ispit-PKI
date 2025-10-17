@@ -1,0 +1,36 @@
+<mat-toolbar color="primary" class="main-toolbar">
+  <span class="logo">🧸 Prodavnica igračaka</span>
+  <span class="spacer"></span>
+
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Pretraži..."
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()"
+      class="search-input"
+    />
+    <button class="search-button" (click)="onSearch()">Pretraži</button>
+  </div>
+</mat-toolbar>
+
+
+<div class="toy-grid">
+  <mat-card *ngFor="let toy of filteredToys" class="toy-card">
+    <img mat-card-image [src]="getImageUrl(toy.imageUrl)" alt="{{ toy.name }}" />
+    <mat-card-title>{{ toy.name }}</mat-card-title>
+    <mat-card-content>
+      <p>{{ toy.description }}</p>
+      <p><b>ID:</b> {{ toy.id }}</p>
+
+      <p><b>Cena:</b> {{ toy.price }} RSD</p>
+      <p><b>Tip:</b> {{ typeof toy.type === 'string' ? toy.type : toy.type.name }}</p>
+      <p><b>Starosna grupa:</b> {{ typeof toy.ageGroup === 'string' ? toy.ageGroup : toy.ageGroup.name }}</p>
+    </mat-card-content>
+
+    <button mat-raised-button color="accent" [routerLink]="['/toys', toy.permalink]">
+     Detalji
+    </button>
+
+  </mat-card>
+</div>
