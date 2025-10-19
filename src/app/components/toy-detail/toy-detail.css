@@ -22,3 +22,18 @@ mat-card-title {
     background: linear-gradient(90deg, #1976d2, #64b5f6);
     height: 100%;
 }
+
+.header{
+  font-size: large;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  font-weight: 600;
+}

@@ -1,7 +1,7 @@
-import { Injectable } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
-import { Observable } from "rxjs";
-import { Toy } from "../models/toy.model";
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Toy } from '../models/toy.model';
 
 @Injectable({
   providedIn: 'root'
@@ -16,14 +16,12 @@ export class ToyService {
   }
 
   getById(id: number): Observable<Toy> {
-  return this.http.get<Toy>(`${this.baseUrl}/toy/${id}`);
+    return this.http.get<Toy>(`${this.baseUrl}/toy/${id}`);
   }
 
-
   getByPermalink(permalink: string): Observable<Toy> {
-  return this.http.get<Toy>(`${this.baseUrl}/toy/permalink/${permalink}`);
-}
-
+    return this.http.get<Toy>(`${this.baseUrl}/toy/permalink/${permalink}`);
+  }
 
   getAgeGroups(): Observable<string[]> {
     return this.http.get<string[]>(`${this.baseUrl}/age-group`);

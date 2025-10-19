@@ -1,1 +1,28 @@
-<p>cart works!</p>
+<header>🛒 Moja korpa</header>
+
+<div class="cart-container" *ngIf="cartItems.length > 0; else empty">
+  <mat-card *ngFor="let item of cartItems" class="cart-item">
+    <img mat-card-image [src]="item.toy.imageUrl" alt="{{ item.toy.name }}" />
+    <mat-card-title>{{ item.toy.name }}</mat-card-title>
+
+    <mat-card-content>
+      <p><b>Cena:</b> {{ item.toy.price }} RSD</p>
+      <p><b>Status:</b> {{ item.status }}</p>
+    </mat-card-content>
+
+    <button mat-button color="warn" (click)="removeItem(item.toy.id)">
+      Ukloni
+    </button>
+  </mat-card>
+
+  <div class="summary">
+    <h3>Ukupno: {{ total }} RSD</h3>
+    <button mat-raised-button color="primary" (click)="clearCart()">
+      Obriši sve
+    </button>
+  </div>
+</div>
+
+<ng-template #empty>
+  <p class="empty-cart">🧸 Korpa je prazna</p>
+</ng-template>

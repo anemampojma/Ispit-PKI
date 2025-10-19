@@ -1,7 +1,14 @@
-import { Toy } from "./toy.model";
+import { Toy } from './toy.model';
+
+export enum ToyStatus {
+  Rezervisano = 'rezervisano',
+  Pristiglo = 'pristiglo',
+  Otkazano = 'otkazano'
+}
 
 export interface CartItem {
-    toy: Toy;
-    status: 'rezervisano' | 'pristiglo' | 'otkazano';
-    quantity: number;
+  toy: Toy;
+  quantity: number;
+  status: ToyStatus;
+  addedAt: Date;
 }
